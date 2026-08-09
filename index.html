@@ -828,7 +828,7 @@
 
   <aside class="starter-strip" id="starter-strip">
     <div class="starter-copy"><div class="starter-icon">✦</div><div><strong>New to NovaPeak?</strong><span>You’re viewing safe sample data. Keep exploring, start fresh, or import invoices whenever you’re ready.</span></div></div>
-    <div class="starter-actions"><button class="btn btn-ghost" onclick="finishOnboarding('blank')">Start blank</button><button class="btn btn-primary" onclick="finishOnboarding('import')">Import CSV</button></div>
+    <div class="starter-actions"><button class="btn btn-ghost" onclick="loadSampleData()">Load sample data</button><button class="btn btn-ghost" onclick="finishOnboarding('blank')">Start blank</button><button class="btn btn-primary" onclick="finishOnboarding('import')">Import CSV</button></div>
   </aside>
 
   <!-- MAIN TABS -->
@@ -2184,6 +2184,12 @@ function restoreBackup(file) {
 function resetWorkspace() {
   if(!confirm('Reset all local changes and restore the sample workspace? Export a backup first if needed.'))return;
   const d=JSON.parse(JSON.stringify(sampleWorkspace)); arData=d.arData;dedData=d.dedData;repData=d.repData;notesData=d.notesData;clearBulk();renderAll();markSaving();toggleDataMenu(false);toast('Sample workspace restored');
+}
+function loadSampleData() {
+  if(!confirm('Load the sample workspace? This will replace the records currently in your browser.')) return;
+  const d=JSON.parse(JSON.stringify(sampleWorkspace));
+  arData=d.arData; dedData=d.dedData; repData=d.repData; notesData=d.notesData;
+  clearBulk(); renderAll(); markSaving(); toast('Sample data loaded');
 }
 function toggleDataMenu(force) { const el=document.getElementById('data-menu');el.classList.toggle('open',typeof force==='boolean'?force:undefined); }
 
